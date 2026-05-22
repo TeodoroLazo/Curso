@@ -1,0 +1,51 @@
+{
+  "id": "session_3",
+  "number": 3,
+  "title": "Dinamismo con JavaScript y JSON",
+  "description": "Descubre cómo leer datos desde archivos JSON dinámicamente y modificar la interfaz web con JavaScript.",
+  "content": [
+    {
+      "type": "heading",
+      "text": "¿Qué es JSON?"
+    },
+    {
+      "type": "paragraph",
+      "text": "JSON (JavaScript Object Notation) es un formato de texto ligero para el intercambio de datos. Es muy fácil de leer y escribir para los humanos, y fácil de analizar y generar para las máquinas. Se basa en un subconjunto del lenguaje de programación JavaScript."
+    },
+    {
+      "type": "heading",
+      "text": "Consumo de JSON mediante Fetch API"
+    },
+    {
+      "type": "paragraph",
+      "text": "En JavaScript moderno, utilizamos la Fetch API para realizar peticiones HTTP asíncronas para descargar archivos JSON y procesar su información:"
+    },
+    {
+      "type": "code",
+      "language": "javascript",
+      "code": "fetch('data/course.json')\n  .then(response => response.json())\n  .then(data => {\n      console.log('Nombre del curso:', data.title);\n      // Renderizar datos en el HTML\n  })\n  .catch(error => console.error('Error al cargar el curso:', error));"
+    },
+    {
+      "type": "alert",
+      "style": "warning",
+      "text": "Recuerda: Debido a políticas de seguridad CORS, realizar fetch de archivos locales (file://) fallará en la mayoría de los navegadores. Debes correr la aplicación utilizando un servidor local (como Live Server o npx serve)."
+    },
+    {
+      "type": "heading",
+      "text": "Manipulación Dinámica del DOM"
+    },
+    {
+      "type": "paragraph",
+      "text": "Una vez obtenidos los datos, podemos actualizar la interfaz utilizando métodos nativos de JS para crear o modificar elementos:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "<code>document.getElementById('id')</code>: Obtiene una referencia a un elemento HTML.",
+        "<code>element.innerHTML = '...'</code>: Asigna o recupera el HTML interno de un contenedor.",
+        "<code>document.createElement('div')</code>: Crea un nuevo elemento en memoria.",
+        "<code>element.appendChild(nuevoElemento)</code>: Inserta un elemento dentro de otro."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "session_2",
+  "number": 2,
+  "title": "Estilos y Diseño Responsivo con Bootstrap 5",
+  "description": "Aprende a utilizar el sistema de rejilla (Grid) de Bootstrap y sus componentes listos para usar.",
+  "content": [
+    {
+      "type": "heading",
+      "text": "Introducción a Bootstrap 5"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bootstrap es el framework CSS más popular del mundo para diseñar sitios web responsivos y adaptables a dispositivos móviles. Proporciona variables de CSS, un sistema de rejilla altamente flexible y una amplia variedad de componentes pre-diseñados."
+    },
+    {
+      "type": "alert",
+      "style": "success",
+      "text": "Ventaja: Usar Bootstrap permite acelerar drásticamente el desarrollo frontend al no tener que escribir todas las reglas de CSS de manera manual."
+    },
+    {
+      "type": "heading",
+      "text": "El Sistema de Rejilla (Grid System)"
+    },
+    {
+      "type": "paragraph",
+      "text": "El sistema de rejilla utiliza contenedores, filas y columnas para maquetar y alinear el contenido. Está construido con flexbox y es totalmente responsivo."
+    },
+    {
+      "type": "code",
+      "language": "html",
+      "code": "<div class=\"container\">\n    <div class=\"row\">\n        <div class=\"col-md-6 col-lg-4\">\n            Columna 1: Ocupa media pantalla en medianos y un tercio en grandes.\n        </div>\n        <div class=\"col-md-6 col-lg-4\">\n            Columna 2: Ocupa lo mismo que la anterior.\n        </div>\n        <div class=\"col-md-12 col-lg-4\">\n            Columna 3: Ocupa todo el ancho en medianos y un tercio en grandes.\n        </div>\n    </div>\n</div>"
+    },
+    {
+      "type": "heading",
+      "text": "Puntos de Ruptura (Breakpoints)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bootstrap cuenta con seis puntos de ruptura por defecto para adaptar tus diseños a diferentes resoluciones de pantalla:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "<strong>xs</strong>: Pantallas de menos de 576px (móviles en vertical). No lleva prefijo (ej: col-12).",
+        "<strong>sm</strong>: Pantallas de 576px o más. Prefijo <code>-sm-</code> (ej: col-sm-6).",
+        "<strong>md</strong>: Pantallas de 768px o más. Prefijo <code>-md-</code> (ej: col-md-4).",
+        "<strong>lg</strong>: Pantallas de 992px o más. Prefijo <code>-lg-</code> (ej: col-lg-3).",
+        "<strong>xl</strong>: Pantallas de 1200px o más. Prefijo <code>-xl-</code> (ej: col-xl-2).",
+        "<strong>xxl</strong>: Pantallas de 1400px o más. Prefijo <code>-xxl-</code>."
+      ]
+    }
+  ]
+}

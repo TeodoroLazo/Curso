@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrador de Contenidos - Gestor de Cursos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    .block-card {
+      background-color: #f8f9fa;
+      border: 1px dashed #dee2e6;
+      border-radius: 0.375rem;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+    }
+  </style>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="bi bi-mortarboard-fill text-primary me-2 fs-3"></i>
+        <span class="fw-bold">Gestor de Cursos</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="index.html">Portada</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active fw-semibold" href="admin.html">Administrador</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container flex-grow-1 py-2">
+    <div class="row align-items-center mb-4">
+      <div class="col-md-6">
+        <h1 class="h2 fw-bold text-dark mb-0">Panel de Administración</h1>
+        <p class="text-muted small">Crea, modifica y exporta los contenidos del curso</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <button id="new-session-btn" class="btn btn-primary d-flex align-items-center gap-2 ms-auto">
+          <i class="bi bi-plus-circle-fill"></i> Crear Nueva Sesión
+        </button>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-lg-4">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-header bg-white py-3 border-bottom">
+            <h5 class="card-title fw-bold mb-0 text-dark">
+              <i class="bi bi-gear-fill me-2 text-primary"></i>Datos del Curso
+            </h5>
+          </div>
+          <div class="card-body p-4">
+            <form id="course-form">
+              <div class="mb-3">
+                <label for="course-title-input" class="form-label fw-semibold text-secondary">Título del Curso</label>
+                <input type="text" class="form-control" id="course-title-input" required>
+              </div>
+              <div class="mb-3">
+                <label for="course-desc-input" class="form-label fw-semibold text-secondary">Descripción</label>
+                <textarea class="form-control" id="course-desc-input" rows="4" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                <i class="bi bi-save me-2"></i>Guardar Metadatos
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-header bg-white py-3 border-bottom">
+            <h5 class="card-title fw-bold mb-0 text-dark">
+              <i class="bi bi-cloud-arrow-down-fill me-2 text-success"></i>Acciones Globales
+            </h5>
+          </div>
+          <div class="card-body p-4">
+            <button id="download-course-btn" class="btn btn-success w-100 mb-3 fw-semibold">
+              <i class="bi bi-file-earmark-arrow-down me-2"></i>Descargar course.json
+            </button>
+            <button id="reset-data-btn" class="btn btn-outline-danger w-100 fw-semibold">
+              <i class="bi bi-arrow-counterclockwise me-2"></i>Restaurar Valores por Defecto
+            </button>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0 bg-dark text-white p-4">
+          <h6 class="fw-bold text-info"><i class="bi bi-info-circle-fill me-2"></i>Instrucciones de Persistencia</h6>
+          <p class="small text-white-50 mb-0">Dado que esta aplicación se ejecuta puramente en el cliente (HTML/JS):</p>
+          <ol class="small text-white-50 ps-3 mt-2 mb-0">
+            <li class="mb-1">Tus cambios se guardan localmente en el navegador inmediatamente.</li>
+            <li class="mb-1">Para que estos cambios queden grabados permanentemente en los archivos de la aplicación, descarga los archivos JSON con el botón verde.</li>
+            <li>Reemplaza los archivos descargados dentro del directorio <code>.\data\</code> de tu proyecto.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-white py-3 border-bottom">
+            <h5 class="card-title fw-bold mb-0 text-dark">
+              <i class="bi bi-list-ol me-2 text-primary"></i>Listado de Sesiones
+            </h5>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col" class="ps-4" style="width: 80px;">N°</th>
+                    <th scope="col">Título de la Sesión</th>
+                    <th scope="col" style="width: 150px;">ID Archivo</th>
+                    <th scope="col" class="text-end pe-4" style="width: 250px;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="sessions-table-body">
+                  <tr>
+                    <td colspan="4" class="text-center py-5">
+                      <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Cargando...</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal fade" id="sessionModal" tabindex="-1" aria-labelledby="sessionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-dark text-white py-3">
+          <h5 class="modal-title fw-bold" id="sessionModalLabel">Editar Sesión</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="session-form">
+            <div class="row g-3 mb-4">
+              <div class="col-md-3">
+                <label for="session-number-input" class="form-label fw-semibold text-secondary">Número Sesión</label>
+                <input type="number" class="form-control" id="session-number-input" required min="1">
+              </div>
+              <div class="col-md-4">
+                <label for="session-id-input" class="form-label fw-semibold text-secondary">ID (Nombre Archivo)</label>
+                <input type="text" class="form-control" id="session-id-input" required placeholder="session_X">
+              </div>
+              <div class="col-md-5">
+                <label for="session-title-input" class="form-label fw-semibold text-secondary">Título Sesión</label>
+                <input type="text" class="form-control" id="session-title-input" required>
+              </div>
+              <div class="col-12">
+                <label for="session-desc-input" class="form-label fw-semibold text-secondary">Descripción Corta</label>
+                <textarea class="form-control" id="session-desc-input" rows="2" required></textarea>
+              </div>
+            </div>
+
+            <div class="border-top pt-4 mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-dark mb-0">Contenido Dinámico (Bloques)</h6>
+                <div class="dropdown">
+                  <button class="btn btn-outline-primary btn-sm dropdown-toggle fw-semibold" type="button" id="addBlockDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-plus-lg me-1"></i>Añadir Bloque
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="addBlockDropdown">
+                    <li><button type="button" class="dropdown-item" onclick="openAddBlockForm('heading')"><i class="bi bi-type-h1 me-2 text-muted"></i>Título</button></li>
+                    <li><button type="button" class="dropdown-item" onclick="openAddBlockForm('paragraph')"><i class="bi bi-justify-left me-2 text-muted"></i>Párrafo</button></li>
+                    <li><button type="button" class="dropdown-item" onclick="openAddBlockForm('alert')"><i class="bi bi-exclamation-triangle-fill me-2 text-muted"></i>Alerta</button></li>
+                    <li><button type="button" class="dropdown-item" onclick="openAddBlockForm('code')"><i class="bi bi-code-slash me-2 text-muted"></i>Código</button></li>
+                    <li><button type="button" class="dropdown-item" onclick="openAddBlockForm('list')"><i class="bi bi-list-task me-2 text-muted"></i>Lista</button></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div id="block-editor-card" class="card bg-light border-0 mb-3 d-none">
+                <div class="card-body p-3">
+                  <h6 class="fw-bold text-dark mb-3" id="block-editor-title">Nuevo Bloque</h6>
+                  <input type="hidden" id="editor-block-type">
+                  
+                  <div class="mb-3 d-none" id="block-editor-style-group">
+                    <label for="editor-block-style" class="form-label fw-semibold text-secondary small">Tipo Alerta (Estilo)</label>
+                    <select class="form-select form-select-sm" id="editor-block-style">
+                      <option value="info">Información (Info - Azul)</option>
+                      <option value="success">Éxito (Success - Verde)</option>
+                      <option value="warning">Advertencia (Warning - Amarillo)</option>
+                      <option value="danger">Peligro (Danger - Rojo)</option>
+                    </select>
+                  </div>
+
+                  <div class="mb-3 d-none" id="block-editor-lang-group">
+                    <label for="editor-block-lang" class="form-label fw-semibold text-secondary small">Lenguaje de Programación</label>
+                    <input type="text" class="form-control form-control-sm" id="editor-block-lang" placeholder="html, javascript, css">
+                  </div>
+
+                  <div class="mb-3" id="block-editor-text-group">
+                    <label for="editor-block-text" class="form-label fw-semibold text-secondary small" id="block-editor-text-label">Contenido de Texto</label>
+                    <textarea class="form-control form-control-sm" id="editor-block-text" rows="4"></textarea>
+                  </div>
+
+                  <div class="d-flex justify-content-end gap-2">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="closeAddBlockForm()">Cancelar</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="saveAddedBlock()">Confirmar Bloque</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="modal-blocks-list-container"></div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn btn-dark fw-bold" onclick="saveCurrentSession()">
+            <i class="bi bi-save me-2"></i>Guardar Sesión
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white-50 py-4 mt-auto border-top border-secondary">
+    <div class="container text-center">
+      <p class="mb-1">&copy; 2026 Gestor de Cursos. Todos los derechos reservados.</p>
+      <p class="mb-0 small">Desarrollado con HTML, JSON, JS y Bootstrap 5</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let courseDataGlobal = null;
+    let sessionModalGlobal = null;
+    let currentEditingSessionId = null;
+    let currentSessionBlocks = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      sessionModalGlobal = new bootstrap.Modal(document.getElementById('sessionModal'));
+      await reloadCourseAndTable();
+
+      document.getElementById('course-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        courseDataGlobal.title = document.getElementById('course-title-input').value;
+        courseDataGlobal.description = document.getElementById('course-desc-input').value;
+        saveCourseData(courseDataGlobal);
+        alert('¡Metadatos del curso guardados localmente!');
+      });
+
+      document.getElementById('new-session-btn').addEventListener('click', () => {
+        openSessionModalForCreate();
+      });
+
+      document.getElementById('download-course-btn').addEventListener('click', () => {
+        downloadJsonFile(courseDataGlobal, 'course.json');
+      });
+
+      document.getElementById('reset-data-btn').addEventListener('click', () => {
+        if (confirm('¿Estás seguro de que quieres restaurar los valores por defecto del curso? Perderás cualquier cambio no guardado en archivos JSON.')) {
+          resetToDefault();
+          window.location.reload();
+        }
+      });
+    });
+
+    async function reloadCourseAndTable() {
+      courseDataGlobal = await getCourseData();
+      document.getElementById('course-title-input').value = courseDataGlobal.title;
+      document.getElementById('course-desc-input').value = courseDataGlobal.description;
+      renderSessionsTable();
+    }
+
+    function renderSessionsTable() {
+      const tbody = document.getElementById('sessions-table-body');
+      tbody.innerHTML = '';
+
+      if (courseDataGlobal.sessions && courseDataGlobal.sessions.length > 0) {
+        const sortedSessions = [...courseDataGlobal.sessions].sort((a, b) => parseInt(a.number) - parseInt(b.number));
+        sortedSessions.forEach(session => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="ps-4 fw-bold text-secondary">#${session.number}</td>
+            <td>
+              <div class="fw-bold text-dark">${session.title}</div>
+              <div class="text-muted small text-truncate" style="max-width: 350px;">${session.description}</div>
+            </td>
+            <td><code>${session.id}.json</code></td>
+            <td class="text-end pe-4">
+              <div class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn btn-outline-dark" onclick="editSession('${session.id}')" title="Editar Contenido">
+                  <i class="bi bi-pencil-square"></i> Editar
+                </button>
+                <button type="button" class="btn btn-outline-success" onclick="downloadSession('${session.id}')" title="Descargar JSON">
+                  <i class="bi bi-download"></i> JSON
+                </button>
+                <button type="button" class="btn btn-outline-danger" onclick="deleteSessionConfirm('${session.id}')" title="Eliminar">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } else {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="text-center py-5 text-muted">
+              <i class="bi bi-info-circle fs-3 d-block mb-2"></i>
+              No hay sesiones registradas en este curso. Haz clic en 'Crear Nueva Sesión'.
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    async function editSession(sessionId) {
+      currentEditingSessionId = sessionId;
+      const session = await getSessionData(sessionId);
+      if (!session) {
+        alert('No se pudo recuperar la sesión.');
+        return;
+      }
+
+      document.getElementById('sessionModalLabel').textContent = 'Editar Sesión';
+      document.getElementById('session-number-input').value = session.number;
+      document.getElementById('session-id-input').value = session.id;
+      document.getElementById('session-id-input').readOnly = true;
+      document.getElementById('session-title-input').value = session.title;
+      document.getElementById('session-desc-input').value = session.description;
+
+      currentSessionBlocks = session.content || [];
+      renderModalBlocks();
+      sessionModalGlobal.show();
+    }
+
+    function openSessionModalForCreate() {
+      currentEditingSessionId = null;
+      document.getElementById('sessionModalLabel').textContent = 'Crear Nueva Sesión';
+      
+      const nextNumber = courseDataGlobal.sessions && courseDataGlobal.sessions.length > 0 
+        ? Math.max(...courseDataGlobal.sessions.map(s => parseInt(s.number))) + 1 
+        : 1;
+
+      document.getElementById('session-number-input').value = nextNumber;
+      document.getElementById('session-id-input').value = `session_${nextNumber}`;
+      document.getElementById('session-id-input').readOnly = false;
+      document.getElementById('session-title-input').value = '';
+      document.getElementById('session-desc-input').value = '';
+
+      currentSessionBlocks = [];
+      renderModalBlocks();
+      sessionModalGlobal.show();
+    }
+
+    async function downloadSession(sessionId) {
+      const session = await getSessionData(sessionId);
+      if (!session) {
+        alert('No se pudo encontrar el contenido de la sesión para descargar.');
+        return;
+      }
+      downloadJsonFile(session, `${sessionId}.json`);
+    }
+
+    function deleteSessionConfirm(sessionId) {
+      if (confirm(`¿Estás seguro de que deseas eliminar la sesión "${sessionId}" de la lista? Se borrará localmente.`)) {
+        courseDataGlobal.sessions = courseDataGlobal.sessions.filter(s => s.id !== sessionId);
+        deleteSessionData(sessionId);
+        saveCourseData(courseDataGlobal);
+        reloadCourseAndTable();
+      }
+    }
+
+    function renderModalBlocks() {
+      const container = document.getElementById('modal-blocks-list-container');
+      container.innerHTML = '';
+
+      if (currentSessionBlocks.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-4 bg-white border rounded text-muted small">
+            <i class="bi bi-layers d-block fs-4 mb-2"></i>
+            Esta sesión aún no tiene bloques de contenido. Añade un bloque usando el menú de arriba.
+          </div>
+        `;
+        return;
+      }
+
+      currentSessionBlocks.forEach((block, idx) => {
+        const div = document.createElement('div');
+        div.className = 'block-card bg-white shadow-sm';
+        
+        let typeBadge = '';
+        let contentPreview = '';
+
+        if (block.type === 'heading') {
+          typeBadge = '<span class="badge bg-dark">Título</span>';
+          contentPreview = `<h5 class="fw-bold mb-0">${block.text}</h5>`;
+        } else if (block.type === 'paragraph') {
+          typeBadge = '<span class="badge bg-secondary">Párrafo</span>';
+          contentPreview = `<p class="mb-0 small text-truncate text-secondary">${block.text}</p>`;
+        } else if (block.type === 'alert') {
+          const styleStr = block.style || 'info';
+          typeBadge = `<span class="badge bg-${styleStr === 'info' ? 'primary' : styleStr}">Alerta (${styleStr})</span>`;
+          contentPreview = `<div class="small text-truncate text-${styleStr}">${block.text}</div>`;
+        } else if (block.type === 'code') {
+          typeBadge = `<span class="badge bg-info text-dark">Código (${block.language || 'code'})</span>`;
+          contentPreview = `<pre class="mb-0 p-2 bg-light rounded text-dark font-monospace small text-truncate" style="max-height: 50px;"><code>${block.code}</code></pre>`;
+        } else if (block.type === 'list') {
+          typeBadge = '<span class="badge bg-warning text-dark">Lista</span>';
+          const itemsStr = block.items ? block.items.join(', ') : '';
+          contentPreview = `<div class="small text-truncate text-secondary">${itemsStr}</div>`;
+        }
+
+        div.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="fw-bold text-muted small">#${idx + 1}</span>
+              ${typeBadge}
+            </div>
+            <div class="btn-group btn-group-sm">
+              <button type="button" class="btn btn-link text-secondary p-0 px-2" onclick="moveBlock(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Subir">
+                <i class="bi bi-chevron-up"></i>
+              </button>
+              <button type="button" class="btn btn-link text-secondary p-0 px-2" onclick="moveBlock(${idx}, 1)" ${idx === currentSessionBlocks.length - 1 ? 'disabled' : ''} title="Bajar">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <button type="button" class="btn btn-link text-danger p-0 px-2" onclick="deleteBlock(${idx})" title="Eliminar Bloque">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+          <div class="p-2 border rounded bg-light-subtle">${contentPreview}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function openAddBlockForm(type) {
+      document.getElementById('block-editor-card').className = 'card bg-light border-0 mb-3';
+      document.getElementById('editor-block-type').value = type;
+      
+      document.getElementById('block-editor-style-group').className = 'mb-3 d-none';
+      document.getElementById('block-editor-lang-group').className = 'mb-3 d-none';
+      document.getElementById('editor-block-text').value = '';
+      document.getElementById('editor-block-lang').value = '';
+
+      if (type === 'heading') {
+        document.getElementById('block-editor-title').textContent = 'Añadir Título (Heading)';
+        document.getElementById('block-editor-text-label').textContent = 'Texto del Título';
+      } else if (type === 'paragraph') {
+        document.getElementById('block-editor-title').textContent = 'Añadir Párrafo';
+        document.getElementById('block-editor-text-label').textContent = 'Texto del Párrafo';
+      } else if (type === 'alert') {
+        document.getElementById('block-editor-title').textContent = 'Añadir Alerta (Alert)';
+        document.getElementById('block-editor-style-group').className = 'mb-3';
+        document.getElementById('block-editor-text-label').textContent = 'Mensaje de la Alerta';
+      } else if (type === 'code') {
+        document.getElementById('block-editor-title').textContent = 'Añadir Bloque de Código';
+        document.getElementById('block-editor-lang-group').className = 'mb-3';
+        document.getElementById('block-editor-text-label').textContent = 'Código fuente';
+      } else if (type === 'list') {
+        document.getElementById('block-editor-title').textContent = 'Añadir Lista de Viñetas';
+        document.getElementById('block-editor-text-label').textContent = 'Elementos de la lista (Escribe un elemento por línea)';
+      }
+    }
+
+    function closeAddBlockForm() {
+      document.getElementById('block-editor-card').className = 'card bg-light border-0 mb-3 d-none';
+    }
+
+    function saveAddedBlock() {
+      const type = document.getElementById('editor-block-type').value;
+      const textVal = document.getElementById('editor-block-text').value.trim();
+
+      if (!textVal) {
+        alert('Por favor, rellena el campo de contenido de texto.');
+        return;
+      }
+
+      const newBlock = { type };
+
+      if (type === 'heading' || type === 'paragraph') {
+        newBlock.text = textVal;
+      } else if (type === 'alert') {
+        newBlock.text = textVal;
+        newBlock.style = document.getElementById('editor-block-style').value;
+      } else if (type === 'code') {
+        newBlock.code = textVal;
+        newBlock.language = document.getElementById('editor-block-lang').value.trim() || 'code';
+      } else if (type === 'list') {
+        newBlock.items = textVal.split('\n').map(line => line.trim()).filter(line => line.length > 0);
+        if (newBlock.items.length === 0) {
+          alert('Por favor, introduce al menos un elemento para la lista.');
+          return;
+        }
+      }
+
+      currentSessionBlocks.push(newBlock);
+      closeAddBlockForm();
+      renderModalBlocks();
+    }
+
+    function deleteBlock(idx) {
+      currentSessionBlocks.splice(idx, 1);
+      renderModalBlocks();
+    }
+
+    function moveBlock(idx, direction) {
+      if (direction === -1 && idx > 0) {
+        const temp = currentSessionBlocks[idx];
+        currentSessionBlocks[idx] = currentSessionBlocks[idx - 1];
+        currentSessionBlocks[idx - 1] = temp;
+      } else if (direction === 1 && idx < currentSessionBlocks.length - 1) {
+        const temp = currentSessionBlocks[idx];
+        currentSessionBlocks[idx] = currentSessionBlocks[idx + 1];
+        currentSessionBlocks[idx + 1] = temp;
+      }
+      renderModalBlocks();
+    }
+
+    function saveCurrentSession() {
+      const number = document.getElementById('session-number-input').value.trim();
+      const id = document.getElementById('session-id-input').value.trim();
+      const title = document.getElementById('session-title-input').value.trim();
+      const description = document.getElementById('session-desc-input').value.trim();
+
+      if (!number || !id || !title || !description) {
+        alert('Todos los campos de la sesión son obligatorios.');
+        return;
+      }
+
+      const parsedNum = parseInt(number);
+
+      if (currentEditingSessionId === null) {
+        const idExists = courseDataGlobal.sessions.some(s => s.id === id);
+        if (idExists) {
+          alert('Ya existe una sesión con ese ID de archivo.');
+          return;
+        }
+      }
+
+      const sessionSummaryObj = { id, number: parsedNum, title, description };
+      const sessionFullObj = { id, number: parsedNum, title, description, content: currentSessionBlocks };
+
+      saveSessionData(id, sessionFullObj);
+
+      if (currentEditingSessionId === null) {
+        courseDataGlobal.sessions.push(sessionSummaryObj);
+      } else {
+        const idx = courseDataGlobal.sessions.findIndex(s => s.id === currentEditingSessionId);
+        if (idx !== -1) {
+          courseDataGlobal.sessions[idx] = sessionSummaryObj;
+        }
+      }
+
+      saveCourseData(courseDataGlobal);
+      sessionModalGlobal.hide();
+      reloadCourseAndTable();
+    }
+
+    function downloadJsonFile(data, filename) {
+      const jsonStr = JSON.stringify(data, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

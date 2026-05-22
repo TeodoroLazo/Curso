@@ -1,0 +1,54 @@
+{
+  "id": "session_1",
+  "number": 1,
+  "title": "Maquetación Estructural con HTML5",
+  "description": "Aprende a estructurar el contenido de tu web de manera semántica con las nuevas etiquetas de HTML5.",
+  "content": [
+    {
+      "type": "heading",
+      "text": "¿Qué es HTML5?"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTML5 es la quinta revisión importante del lenguaje de marcado estándar de la World Wide Web. Esta especificación introduce una serie de etiquetas semánticas y APIs de JavaScript para facilitar el desarrollo de aplicaciones web complejas directamente en el navegador."
+    },
+    {
+      "type": "alert",
+      "style": "info",
+      "text": "Nota: HTML5 no es un lenguaje de programación, sino un lenguaje de marcado que describe la estructura de una página web."
+    },
+    {
+      "type": "heading",
+      "text": "Estructura Básica de un Documento HTML5"
+    },
+    {
+      "type": "paragraph",
+      "text": "A continuación se muestra el código básico que todo archivo HTML5 debe contener:"
+    },
+    {
+      "type": "code",
+      "language": "html",
+      "code": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Estructura Semántica</title>\n</head>\n<body>\n    <header>\n        <h1>Mi Sitio Web</h1>\n    </header>\n    <main>\n        <article>\n            <h2>Artículo Principal</h2>\n            <p>Contenido del artículo...</p>\n        </article>\n    </main>\n    <footer>\n        <p>&copy; 2026 Mi Sitio Web</p>\n    </footer>\n</body>\n</html>"
+    },
+    {
+      "type": "heading",
+      "text": "Principales Etiquetas Semánticas"
+    },
+    {
+      "type": "paragraph",
+      "text": "Las etiquetas semánticas le aportan un significado claro tanto al navegador como al desarrollador sobre el tipo de contenido que contienen:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "<strong>&lt;header&gt;</strong>: Define la cabecera de la página o de una sección.",
+        "<strong>&lt;nav&gt;</strong>: Contenedor para enlaces de navegación.",
+        "<strong>&lt;main&gt;</strong>: Define el contenido principal y único del documento.",
+        "<strong>&lt;article&gt;</strong>: Representa una composición autónoma en un documento, página o sitio.",
+        "<strong>&lt;section&gt;</strong>: Define una sección temática dentro del documento.",
+        "<strong>&lt;aside&gt;</strong>: Define contenido relacionado tangencialmente (barras laterales).",
+        "<strong>&lt;footer&gt;</strong>: Define el pie de página."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Desarrollo Web Moderno con Bootstrap 5",
+  "description": "Domina la creación de interfaces web responsivas, dinámicas y modernas utilizando únicamente HTML, CSS, Bootstrap y JavaScript.",
+  "sessions": [
+    {
+      "id": "session_1",
+      "number": 1,
+      "title": "Maquetación Estructural con HTML5",
+      "description": "Aprende a estructurar el contenido de tu web de manera semántica con las nuevas etiquetas de HTML5."
+    },
+    {
+      "id": "session_2",
+      "number": 2,
+      "title": "Estilos y Diseño Responsivo con Bootstrap 5",
+      "description": "Aprende a utilizar el sistema de rejilla (Grid) de Bootstrap y sus componentes listos para usar."
+    },
+    {
+      "id": "session_3",
+      "number": 3,
+      "title": "Dinamismo con JavaScript y JSON",
+      "description": "Descubre cómo leer datos desde archivos JSON dinámicamente y modificar la interfaz web con JavaScript."
+    }
+  ]
+}

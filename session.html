@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ver Sesión - Gestor de Contenidos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    .sidebar-sticky {
+      position: sticky;
+      top: 2rem;
+    }
+    .content-area pre {
+      border-left: 4px solid #0d6efd;
+    }
+    .active-session-item {
+      background-color: #e7f1ff !important;
+      border-left: 4px solid #0d6efd !important;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="bi bi-mortarboard-fill text-primary me-2 fs-3"></i>
+        <span class="fw-bold">Gestor de Cursos</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="index.html">Portada</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="admin.html">Administrador</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container flex-grow-1 py-2">
+    <div class="row">
+      <div class="col-12">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Portada</a></li>
+            <li class="breadcrumb-item active" id="breadcrumb-current-session" aria-current="page">Sesión</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-1" id="main-content-row">
+      <div class="col-12 text-center py-5" id="loader-spinner">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+      </div>
+
+      <div class="col-lg-8 d-none" id="content-col">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body p-4 p-md-5">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="badge bg-primary px-3 py-2 fs-6" id="session-badge">Sesión 0</span>
+            </div>
+            <h1 class="display-5 fw-bold text-dark mb-3" id="session-title">Título de la Sesión</h1>
+            <p class="lead text-muted border-bottom pb-4 mb-4" id="session-description">Descripción de la sesión...</p>
+            
+            <div id="session-blocks-container" class="content-area"></div>
+          </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mb-5">
+          <a href="index.html" class="btn btn-outline-secondary d-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Volver a la portada
+          </a>
+          <div class="d-flex gap-2">
+            <button id="prev-session-btn" class="btn btn-outline-primary d-none">
+              <i class="bi bi-chevron-left"></i> Anterior
+            </button>
+            <button id="next-session-btn" class="btn btn-outline-primary d-none">
+              Siguiente <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 d-none" id="sidebar-col">
+        <div class="sidebar-sticky">
+          <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white py-3 border-bottom">
+              <h5 class="card-title fw-bold mb-0 text-dark">
+                <i class="bi bi-list-columns me-2 text-primary"></i>Índice del Curso
+              </h5>
+            </div>
+            <div class="list-group list-group-flush" id="sidebar-sessions-list"></div>
+          </div>
+          <div class="card shadow-sm border-0 bg-dark text-white p-4">
+            <h6 class="fw-bold text-info"><i class="bi bi-info-circle-fill me-2"></i>Modo Administrador</h6>
+            <p class="small text-white-50 mb-3">¿Quieres cambiar el contenido de este curso? Puedes hacerlo fácilmente en el panel de administrador.</p>
+            <a href="admin.html" class="btn btn-info btn-sm w-100 fw-semibold text-dark">
+              Ir al Administrador
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row d-none" id="error-row">
+      <div class="col-md-8 mx-auto text-center py-5">
+        <i class="bi bi-exclamation-triangle-fill text-warning" style="font-size: 5rem;"></i>
+        <h2 class="fw-bold mt-3">Sesión no encontrada</h2>
+        <p class="lead text-muted">La sesión especificada no existe o ha sido eliminada.</p>
+        <a href="index.html" class="btn btn-primary mt-3">Volver a la portada</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-white-50 py-4 mt-auto border-top border-secondary">
+    <div class="container text-center">
+      <p class="mb-1">&copy; 2026 Gestor de Cursos. Todos los derechos reservados.</p>
+      <p class="mb-0 small">Desarrollado con HTML, JSON, JS y Bootstrap 5</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function copyToClipboard(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const icon = btn.querySelector('i');
+        const textSpan = btn.querySelector('span');
+        
+        icon.className = 'bi bi-check2';
+        textSpan.textContent = '¡Copiado!';
+        
+        setTimeout(() => {
+          icon.className = 'bi bi-clipboard';
+          textSpan.textContent = 'Copiar';
+        }, 2000);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const sessionId = urlParams.get('id');
+      
+      if (!sessionId) {
+        document.getElementById('loader-spinner').className = 'd-none';
+        document.getElementById('error-row').className = 'row';
+        return;
+      }
+
+      const [course, session] = await Promise.all([
+        getCourseData(),
+        getSessionData(sessionId)
+      ]);
+
+      document.getElementById('loader-spinner').className = 'd-none';
+
+      if (!session) {
+        document.getElementById('error-row').className = 'row';
+        return;
+      }
+
+      document.getElementById('breadcrumb-current-session').textContent = `Sesión ${session.number}: ${session.title}`;
+      document.getElementById('session-badge').textContent = `Sesión ${session.number}`;
+      document.getElementById('session-title').textContent = session.title;
+      document.getElementById('session-description').textContent = session.description;
+
+      const blocksContainer = document.getElementById('session-blocks-container');
+      blocksContainer.innerHTML = '';
+
+      if (session.content && session.content.length > 0) {
+        session.content.forEach(block => {
+          const blockDiv = document.createElement('div');
+          
+          if (block.type === 'heading') {
+            blockDiv.className = 'mt-5 mb-3';
+            blockDiv.innerHTML = `<h3 class="fw-bold text-dark border-bottom pb-2">${block.text}</h3>`;
+          } else if (block.type === 'paragraph') {
+            blockDiv.className = 'mb-3';
+            blockDiv.innerHTML = `<p class="lh-lg text-secondary">${block.text}</p>`;
+          } else if (block.type === 'alert') {
+            const style = block.style || 'info';
+            const icon = style === 'success' ? 'check-circle-fill' : 
+                         style === 'warning' ? 'exclamation-triangle-fill' : 
+                         style === 'danger' ? 'slash-circle-fill' : 'info-circle-fill';
+            blockDiv.className = 'my-4';
+            blockDiv.innerHTML = `
+              <div class="alert alert-${style} shadow-sm border-start border-4 d-flex align-items-start py-3" role="alert">
+                <i class="bi bi-${icon} me-3 fs-5"></i>
+                <div class="small">${block.text}</div>
+              </div>
+            `;
+          } else if (block.type === 'code') {
+            const lang = block.language || 'code';
+            const escapedCode = block.code
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;');
+            
+            blockDiv.className = 'position-relative my-4';
+            
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'd-flex justify-content-between align-items-center bg-dark text-white-50 px-3 py-2 rounded-top text-uppercase small font-monospace';
+            headerDiv.innerHTML = `<span>${lang}</span>`;
+            
+            const copyBtn = document.createElement('button');
+            copyBtn.className = 'btn btn-sm btn-link text-white-50 p-0 text-decoration-none d-flex align-items-center gap-1';
+            copyBtn.innerHTML = '<i class="bi bi-clipboard"></i> <span>Copiar</span>';
+            copyBtn.onclick = () => copyToClipboard(copyBtn, block.code);
+            headerDiv.appendChild(copyBtn);
+            
+            const preDiv = document.createElement('pre');
+            preDiv.className = 'm-0 p-3 bg-dark text-white rounded-bottom overflow-auto font-monospace';
+            preDiv.style.fontSize = '0.9rem';
+            preDiv.innerHTML = `<code class="language-${lang}">${escapedCode}</code>`;
+            
+            blockDiv.appendChild(headerDiv);
+            blockDiv.appendChild(preDiv);
+          } else if (block.type === 'list') {
+            blockDiv.className = 'my-4';
+            let listItems = '';
+            if (block.items && block.items.length > 0) {
+              block.items.forEach(item => {
+                listItems += `
+                  <li class="list-group-item d-flex align-items-start border-0 px-0 bg-transparent py-2">
+                    <i class="bi bi-check-circle-fill text-primary me-3 mt-1"></i>
+                    <div class="text-secondary">${item}</div>
+                  </li>
+                `;
+              });
+            }
+            blockDiv.innerHTML = `<ul class="list-group list-group-flush bg-transparent">${listItems}</ul>`;
+          }
+          
+          blocksContainer.appendChild(blockDiv);
+        });
+      }
+
+      const sidebarList = document.getElementById('sidebar-sessions-list');
+      sidebarList.innerHTML = '';
+      
+      const sortedSessions = [...course.sessions].sort((a, b) => parseInt(a.number) - parseInt(b.number));
+      
+      sortedSessions.forEach(s => {
+        const item = document.createElement('a');
+        item.href = `session.html?id=${s.id}`;
+        item.className = 'list-group-item list-group-item-action p-3';
+        if (s.id === sessionId) {
+          item.className += ' active-session-item';
+        }
+        item.innerHTML = `
+          <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+            <span class="badge bg-secondary rounded-pill small">Sesión ${s.number}</span>
+          </div>
+          <h6 class="mb-1 text-dark fw-bold text-truncate">${s.title}</h6>
+          <p class="mb-0 text-muted small text-truncate" style="max-width: 100%;">${s.description}</p>
+        `;
+        sidebarList.appendChild(item);
+      });
+
+      const currentIdx = sortedSessions.findIndex(s => s.id === sessionId);
+      if (currentIdx > 0) {
+        const prevBtn = document.getElementById('prev-session-btn');
+        prevBtn.className = 'btn btn-outline-primary d-flex align-items-center gap-2';
+        prevBtn.onclick = () => { window.location.href = `session.html?id=${sortedSessions[currentIdx - 1].id}`; };
+      }
+      if (currentIdx < sortedSessions.length - 1) {
+        const nextBtn = document.getElementById('next-session-btn');
+        nextBtn.className = 'btn btn-outline-primary d-flex align-items-center gap-2';
+        nextBtn.onclick = () => { window.location.href = `session.html?id=${sortedSessions[currentIdx + 1].id}`; };
+      }
+
+      document.getElementById('content-col').className = 'col-lg-8';
+      document.getElementById('sidebar-col').className = 'col-lg-4';
+    });
+  </script>
+</body>
+</html>
